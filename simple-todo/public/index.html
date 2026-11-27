@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Todo</title>
+    <style>
+      body {
+        max-width: 500px;
+        margin: 40px auto;
+        font-family: Arial, sans-serif;
+      }
+
+      form {
+        display: flex;
+        gap: 8px;
+      }
+
+      input {
+        flex: 1;
+        padding: 8px;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Simple Todo</h1>
+    <form id="todo-form">
+      <input id="todo-input" type="text" placeholder="New task" required />
+      <button type="submit">Add</button>
+    </form>
+    <ul id="todo-list"></ul>
+
+    <script>
+      const form = document.querySelector("#todo-form");
+      const input = document.querySelector("#todo-input");
+      const list = document.querySelector("#todo-list");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const item = document.createElement("li");
+        const text = document.createElement("span");
+        const remove = document.createElement("button");
+
+        text.textContent = input.value.trim();
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => item.remove());
+
+        item.append(text, remove);
+        list.append(item);
+        input.value = "";
+        input.focus();
+      });
+    </script>
+  </body>
+</html>
