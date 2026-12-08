@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "activeProfile": "sumanth",
+  "profiles": {
+    "sumanth": {
+      "provider": "ai-run-sso",
+      "apiKey": "sso-provided",
+      "baseUrl": "https://codemie.lab.epam.com/code-assistant-api",
+      "model": "qwen.qwen3-coder-30b-a3b-v1",
+      "haikuModel": "claude-haiku-5-5",
+      "sonnetModel": "claude-sonnet-5-5",
+      "opusModel": "claude-opus-5-5",
+      "name": "sumanth"
+    }
+  },
+  "workspace": {
+    "codeMieUrl": "https://codemie.lab.epam.com",
+    "codeMieProject": "sumanth_thotakura@epam.com"
+  }
+}
