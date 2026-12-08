@@ -51,7 +51,20 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 function getBest(): number {
-  return Number(localStorage.getItem(BEST_KEY) ?? 0);
+  try {
+    const value = Number(localStorage.getItem(BEST_KEY) ?? 0);
+    return Number.isFinite(value) ? value : 0;
+  } catch {
+    return 0; // storage unavailable (e.g. private mode)
+  }
+}
+
+function saveBest(score: number): void {
+  try {
+    localStorage.setItem(BEST_KEY, String(score));
+  } catch {
+    // ignore: persistence is optional
+  }
 }
 
 function choose(index: number): void {
@@ -67,7 +80,7 @@ function next(): void {
   if (state.current >= deck.length) {
     state.finished = true;
     if (state.score > getBest()) {
-      localStorage.setItem(BEST_KEY, String(state.score));
+      saveBest(state.score);
     }
   }
   render();
@@ -84,6 +97,11 @@ function renderQuestion(): void {
 
   // progress bar
   const progress = el("div", "progress");
+  progress.setAttribute("role", "progressbar");
+  progress.setAttribute("aria-label", "Quiz progress");
+  progress.setAttribute("aria-valuemin", "0");
+  progress.setAttribute("aria-valuemax", String(deck.length));
+  progress.setAttribute("aria-valuenow", String(state.current));
   const bar = el("div");
   bar.style.width = `${(state.current / deck.length) * 100}%`;
   progress.appendChild(bar);
@@ -96,14 +114,21 @@ function renderQuestion(): void {
   );
 
   const title = el("h2", "", q.text);
+  title.tabIndex = -1;
 
   const options = el("div");
   q.options.forEach((opt, i) => {
     const btn = el("button", "option", opt);
     if (state.selected !== null) {
       btn.disabled = true;
-      if (i === q.answer) btn.classList.add("correct");
-      else if (i === state.selected) btn.classList.add("wrong");
+      // non-color cue so feedback is not conveyed by color alone
+      if (i === q.answer) {
+        btn.classList.add("correct");
+        btn.textContent = `✓ ${opt} (correct)`;
+      } else if (i === state.selected) {
+        btn.classList.add("wrong");
+        btn.textContent = `✗ ${opt} (your answer)`;
+      }
     }
     btn.addEventListener("click", () => choose(i));
     options.appendChild(btn);
@@ -142,6 +167,7 @@ function render(): void {
   root.innerHTML = "";
   if (state.finished) renderResult();
   else renderQuestion();
+  root.querySelector<HTMLElement>("h2")?.focus();
 }
 
 render();

@@ -14,6 +14,8 @@
     h2 { font-size: 1.2rem; margin: 8px 0 16px; color: #0f172a; }
     .option { display: block; width: 100%; text-align: left; padding: 12px; margin-bottom: 8px; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; font-size: 1rem; cursor: pointer; transition: border-color .15s, background .15s; }
     .option:hover:not(:disabled) { border-color: #3b82f6; background: #eff6ff; }
+    button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    h2:focus { outline: none; }
     .option:disabled { cursor: default; }
     .option.correct { border-color: #22c55e; background: #dcfce7; }
     .option.wrong { border-color: #ef4444; background: #fee2e2; }
@@ -25,7 +27,7 @@
   </style>
 </head>
 <body>
-  <div id="quiz"></div>
+  <div id="quiz" aria-live="polite"></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
