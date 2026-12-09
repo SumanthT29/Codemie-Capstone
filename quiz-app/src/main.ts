@@ -51,7 +51,20 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 function getBest(): number {
-  return Number(localStorage.getItem(BEST_KEY) ?? 0);
+  try {
+    const value = Number(localStorage.getItem(BEST_KEY) ?? 0);
+    return Number.isFinite(value) ? value : 0;
+  } catch {
+    return 0; // storage unavailable (e.g. private mode)
+  }
+}
+
+function saveBest(score: number): void {
+  try {
+    localStorage.setItem(BEST_KEY, String(score));
+  } catch {
+    // no persistence available; ignore
+  }
 }
 
 function choose(index: number): void {
@@ -67,7 +80,7 @@ function next(): void {
   if (state.current >= deck.length) {
     state.finished = true;
     if (state.score > getBest()) {
-      localStorage.setItem(BEST_KEY, String(state.score));
+      saveBest(state.score);
     }
   }
   render();
@@ -84,12 +97,18 @@ function renderQuestion(): void {
 
   // progress bar
   const progress = el("div", "progress");
+  progress.setAttribute("role", "progressbar");
+  progress.setAttribute("aria-label", "Quiz progress");
+  progress.setAttribute("aria-valuemin", "0");
+  progress.setAttribute("aria-valuemax", String(deck.length));
+  progress.setAttribute("aria-valuenow", String(state.current));
   const bar = el("div");
   bar.style.width = `${(state.current / deck.length) * 100}%`;
   progress.appendChild(bar);
 
   // meta line
   const meta = el("div", "meta");
+  meta.setAttribute("aria-live", "polite");
   meta.append(
     el("span", "", `Question ${state.current + 1} of ${deck.length}`),
     el("span", "", `Score: ${state.score}`)
@@ -98,12 +117,19 @@ function renderQuestion(): void {
   const title = el("h2", "", q.text);
 
   const options = el("div");
+  options.setAttribute("role", "group");
+  options.setAttribute("aria-label", "Answer options");
   q.options.forEach((opt, i) => {
     const btn = el("button", "option", opt);
     if (state.selected !== null) {
       btn.disabled = true;
-      if (i === q.answer) btn.classList.add("correct");
-      else if (i === state.selected) btn.classList.add("wrong");
+      if (i === q.answer) {
+        btn.classList.add("correct");
+        btn.append(" ✓");
+      } else if (i === state.selected) {
+        btn.classList.add("wrong");
+        btn.append(" ✗");
+      }
     }
     btn.addEventListener("click", () => choose(i));
     options.appendChild(btn);
@@ -116,6 +142,7 @@ function renderQuestion(): void {
     const nextBtn = el("button", "primary", isLast ? "Finish" : "Next →");
     nextBtn.addEventListener("click", next);
     root.appendChild(nextBtn);
+    nextBtn.focus();
   }
 }
 
@@ -136,6 +163,7 @@ function renderResult(): void {
     restartBtn
   );
   root.appendChild(wrap);
+  restartBtn.focus();
 }
 
 function render(): void {
