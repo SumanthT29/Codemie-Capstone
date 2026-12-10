@@ -12,14 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: .codemie/tasklite1
+        working-directory: .codemie/quiz-app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: .codemie/tasklite1/package-lock.json
+          cache-dependency-path: .codemie/quiz-app/package-lock.json
       - run: npm ci
       - name: Run tests
         id: test
@@ -34,7 +34,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const outputPath = '.codemie/tasklite1/test-output.txt';
+            const outputPath = '.codemie/quiz-app/test-output.txt';
             const out = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : '';
             const pick = (k) => (out.match(new RegExp(`^(?:# |ℹ )${k} (\\d+)`, 'm')) || [])[1] ?? 'n/a';
             const body = [
