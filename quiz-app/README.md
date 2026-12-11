@@ -10,8 +10,11 @@ npm install
 npm start        # dev server over HTTP (ES modules do not work on file://)
 npm run build    # type-check (strict) and production build into dist/
 npm test         # functional tests for quiz flow and question loading
+npm run test:e2e # Playwright browser tests
 npm run preview  # serve the production build
 ```
+
+If Playwright browsers are not installed yet, run `npx playwright install chromium`.
 
 ## Manual test checklist
 

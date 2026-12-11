@@ -8,9 +8,11 @@
     "start": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run test/quiz.test.ts",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "jsdom": "^26.1.0",
     "typescript": "^5.9.3",
     "vite": "^7.2.7",
