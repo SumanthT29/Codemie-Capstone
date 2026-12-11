@@ -9,6 +9,7 @@ progress bar, result screen and a best score saved in `localStorage`.
 npm install
 npm start        # dev server over HTTP (ES modules do not work on file://)
 npm run build    # type-check (strict) and production build into dist/
+npm test         # functional tests for quiz flow and question loading
 npm run preview  # serve the production build
 ```
 

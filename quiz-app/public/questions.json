@@ -1,0 +1,32 @@
+[
+  {
+    "text": "Which language does TypeScript compile to?",
+    "options": ["Java", "JavaScript", "C#", "Python"],
+    "answer": 1
+  },
+  {
+    "text": "Which HTML tag is used for the largest heading?",
+    "options": ["<h6>", "<head>", "<h1>", "<header>"],
+    "answer": 2
+  },
+  {
+    "text": "What does CSS stand for?",
+    "options": ["Computer Style Sheets", "Creative Style System", "Cascading Style Sheets", "Colorful Style Sheets"],
+    "answer": 2
+  },
+  {
+    "text": "Which TypeScript keyword declares an object shape?",
+    "options": ["interface", "struct", "shape", "object"],
+    "answer": 0
+  },
+  {
+    "text": "Which method adds an item to the end of an array?",
+    "options": ["shift()", "push()", "pop()", "unshift()"],
+    "answer": 1
+  },
+  {
+    "text": "Which storage persists after the browser is closed?",
+    "options": ["sessionStorage", "localStorage", "memory", "cookies without expiry"],
+    "answer": 1
+  }
+]
